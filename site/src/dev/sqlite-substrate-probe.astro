@@ -16,11 +16,13 @@
 // What it proves, in the REAL WebContainer runtime:
 //   1. WASM sql.js runs and persists a database across three sequential Node
 //      processes sharing the WebContainer filesystem (the demo's process model).
-//   2. Native `node:sqlite` is a stub there (constructed instances have no
-//      working methods), so the native adapter must never be selected.
-//   3. The positive selection marker (`SHELL` = jsh) holds in the runtime, so
+//   2. The positive selection marker (`SHELL` = jsh) holds in the runtime, so
 //      `selectStorageRuntime` picks sql.js by a positive signal, not by native
 //      failure.
+// It also reports whether native `node:sqlite` works there, as information
+// only. Older WebContainer runtimes stubbed it; current ones run it. Neither
+// outcome changes selection: sql.js is chosen by the marker, because the
+// sql.js adapter is the one built for WebContainer's process model.
 // The empirical findings in the design spec are the record; this page is the
 // cheap, reproducible guard that a WebContainer runtime change re-validates.
 //
@@ -93,9 +95,9 @@ if (phase === 'create') {
 }
 `;
 
-      // Native-SQLite + marker probe. In WebContainer, node:sqlite is a stub:
-      // constructing a DatabaseSync yields no working methods. Also reports the
-      // SHELL marker used for positive sql.js selection.
+      // Native-SQLite + marker probe. Reports whether node:sqlite works
+      // (informational; not part of PASS) and the SHELL marker used for
+      // positive sql.js selection.
       const NATIVE_JS = `
 let nativeWorks = false;
 try {
@@ -175,17 +177,16 @@ console.log('shell=' + (process.env.SHELL ?? ''));
         const shell = /shell=(.*)/.exec(native.out)?.[1] ?? '';
 
         const sqljsPersists = persistedTotal === '11';
-        const nativeStubbed = nativeWorks === 'false';
         const markerHolds = /(^|\/)jsh$/.test(shell.trim());
 
         detailEl.textContent = JSON.stringify(
-          { persistedTotal, nativeWorks, shell, sqljsPersists, nativeStubbed, markerHolds },
+          { persistedTotal, nativeWorks, shell, sqljsPersists, markerHolds },
           null,
           2,
         );
 
         resultEl.textContent =
-          sqljsPersists && nativeStubbed && markerHolds ? 'PASS' : 'FAIL';
+          sqljsPersists && markerHolds ? 'PASS' : 'FAIL';
         setStatus('done');
       } catch (err) {
         resultEl.textContent = 'FAIL';

@@ -891,22 +891,23 @@ process.
 
 ### Storage in WebContainer
 
-WebContainer stubs `node:sqlite`, so the native driver cannot back a run there.
-`storage/driver-factory.ts` selects the WASM `sql.js` driver instead, and does
-so on a **positive** signal — the `jsh` shell marker — rather than by catching a
-native failure. The selection is one-way: forcing sql.js on any other host is
-refused with `SqljsUnsupportedHostError`, because that adapter is single-writer
-and the refusal is what stops an env var becoming a supported way to reintroduce
-the multi-writer hazard. See
+In WebContainer, `storage/driver-factory.ts` selects the WASM `sql.js` driver,
+and does so on a **positive** signal — the `jsh` shell marker — rather than by
+catching a native failure. The selection is one-way: forcing sql.js on any other
+host is refused with `SqljsUnsupportedHostError`, because that adapter is
+single-writer and the refusal is what stops an env var becoming a supported way
+to reintroduce the multi-writer hazard. See
 [§ Drivers](#drivers-two-implementations-one-atomicity-bar) for why the
 atomicity bar is nonetheless identical on both.
 
 `site/tests/sqlite-substrate.spec.ts` is the standing guard on the empirical
-findings that justify this arrangement: native `node:sqlite` is stubbed, WASM
-sql.js persists a database across sequential processes, and the shell marker
-holds. It boots its own files, so it runs without the snapshot. The
-complementary proof that the **built** snapshot ships a working sql.js and
-executes runbooks off it lives in `site/tests/runbook-runner.spec.ts`.
+findings that justify this arrangement: WASM sql.js persists a database across
+sequential processes, and the shell marker holds. It also reports whether native
+`node:sqlite` works in WebContainer, as information only: older runtimes stubbed
+it, current ones run it, and selection depends on neither. It boots its own
+files, so it runs without the snapshot. The complementary proof that the
+**built** snapshot ships a working sql.js and executes runbooks off it lives in
+`site/tests/runbook-runner.spec.ts`.
 
 ### Site snapshot: size budget and pruning
 
