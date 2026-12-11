@@ -36,7 +36,7 @@ const { buildLifecycleSeam } = await import('../../src/helpers/lifecycle-seam-fa
 // Renderer contract coverage for the terminal (complete/stop) seam front end.
 // Each LifecycleTerminalOutcome kind must map to the correct CLI envelope / error
 // code and the correct exit-code boolean (return true → non-zero exit). This is
-// the JSON-first path (CLAUDE.md): the emitter double records structured calls.
+// the JSON-first path (docs/internal/testing.md): the emitter double records structured calls.
 
 const RUN_ID = assertRunId('rd_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa');
 const TOKEN = generateOwnerToken();

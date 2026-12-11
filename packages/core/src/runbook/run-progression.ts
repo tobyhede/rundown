@@ -879,7 +879,7 @@ export async function activateRunProgression(
   } catch (error) {
     if (error instanceof ObservationDeliveryError) {
       // The sink's thrown cause is arbitrary frontend code — the exact
-      // cross-realm case the shared helper exists for (CLAUDE.md § helpers).
+      // cross-realm case the shared helper exists for (the `isError` helpers in errors.ts).
       const cause = getErrorMessage(error.cause);
       const runId = error.runId ?? authority.runId;
       return {

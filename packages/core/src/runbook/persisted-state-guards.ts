@@ -49,7 +49,7 @@ import type { RunbookState } from './types.js';
  * is what forces the pairing now.
  *
  * A version mismatch is a rejection, never a migration: state carrying any
- * other value is refused outright, not read, adapted, or rewritten (CLAUDE.md
+ * other value is refused outright, not read, adapted, or rewritten (AGENTS.md
  * § State Persistence). Historically, three PRs added a required field while
  * this stood at `1` without moving it (#775); version `2` then recorded #854's
  * XState progression decision states, a change inside the opaque snapshot that
@@ -279,7 +279,7 @@ export function assertLoadablePersistedRun(raw: Record<string, unknown>, id: str
  * call site is what stops one reader from getting it and the other not.
  *
  * The refusal is still a refusal: nothing is adapted, defaulted, or rewritten,
- * and the row is left exactly as persisted (CLAUDE.md § State Persistence).
+ * and the row is left exactly as persisted (AGENTS.md § State Persistence).
  *
  * @param raw - The reassembled state object, already past
  *   {@link assertLoadablePersistedRun}

@@ -40,17 +40,18 @@ in the database: they stay under `.rundown/runs/<run-id>/outputs/`. See
 
 ## Design Principles
 
-**Type-driven dispatch:** The state machine uses types and events to drive
-logic. Steps raise typed events; parent states dispatch on event type via `on:`
-handlers. Guards should express domain conditions (e.g., "has more iterations")
-through typed helpers where practical, rather than open-coded action-string
-checks. When code does inspect a discriminant such as `lastAction.type`, it
-should narrow a purpose-built union and keep variant-specific fields behind that
-narrowing. Example: `LastAction` is a discriminated union whose variants encode
-transition context. The `GOTO` variant carries target information that other
-variants like `CONTINUE` or `DEFER` do not, so TypeScript prevents accessing it
-without narrowing first. See [§ XState Compiler](#xstate-compiler) for how this
-principle is enforced through the hybrid named-action pattern.
+**Type-driven dispatch:** Types drive logic everywhere possible. Steps raise
+typed events; parent states dispatch on event type via `on:` handlers. Guards
+express domain conditions (e.g., "has more iterations") through typed return
+values, never raw action-type string checks: an `if` on an action type inside a
+guard is a smell, a sign of missing type structure. A string discriminant
+belongs in a purpose-built union that forces callers to narrow before they reach
+variant-specific fields. Example: `LastAction` is a discriminated union whose
+variants encode transition context. The `GOTO` variant carries target
+information that other variants like `CONTINUE` or `DEFER` do not, so TypeScript
+prevents accessing it without narrowing first. See
+[§ XState Compiler](#xstate-compiler) for how this principle is enforced through
+the hybrid named-action pattern.
 
 **No silent mapping.** Actions like STOP, COMPLETE, BREAK must propagate as
 themselves. Never silently convert one action type to another (e.g., mapping
@@ -149,6 +150,28 @@ Transition evaluation:
 1. Check condition (PASS or FAIL)
 2. For RETRY: check if `retryCount < max`
 3. Execute action (CONTINUE, COMPLETE, STOP, GOTO)
+
+### Side-effect categorisation
+
+A side effect that happens during runbook execution is classified before its
+code is placed. The category decides the pattern.
+
+| Category | Description                                                                                                       | Pattern                                                                                                                  | Examples                                                                                                    |
+| -------- | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| **A**    | Genuinely CLI. Inherently external to the runbook program.                                                        | Stays in CLI. CLI sends a typed event into the machine if state must update.                                             | stdin reads, terminal rendering, child-process `spawn` syscall, env-var reads, exit-code-to-process mapping |
+| **B**    | Machine-owned. Logic is part of the runbook program. No external dependency.                                      | Machine invokes a `fromPromise` actor from core. Pure filesystem or pure computation.                                    | OUTPUTS capture, ARTIFACTS resolution, FOR iteration advancement, frontmatter `outputs:` storage            |
+| **C**    | Machine-owned with DI callable. Logic is part of the runbook program, but execution requires an external service. | Machine invokes an actor parameterised by a callable supplied at machine-construction time. The callable is the DI seam. | Command execution (policy + spawn), helper invocation (helper registry)                                     |
+
+Category B and C actors live in `packages/core/src/runbook/actors/`, one
+`fromPromise`-shaped function per file. Each takes a typed `input`, returns a
+typed `output`, and knows nothing of the runbook state manager, the actor
+service, or the CLI emitter.
+[Per-step substate pattern](#per-step-substate-pattern) shows how the machine
+wires them into the per-step state graph, and
+[Actor input wiring](#actor-input-wiring) shows where their inputs come from.
+
+A side effect that lives in the CLI but classifies as B or C is architectural
+debt: move it into core.
 
 ### Per-step substate pattern
 
@@ -344,8 +367,8 @@ collapsed into one shared context discriminant.
 ### Actor input wiring
 
 A side-effect-bearing transient invokes a Category B or C actor (see
-[`CLAUDE.md` § Side-effect categorisation](../../CLAUDE.md#side-effect-categorisation)).
-The actor's `input` is assembled from two sources:
+[Side-effect categorisation](#side-effect-categorisation)). The actor's `input`
+is assembled from two sources:
 
 - **Compile-time-bound** dependencies are captured by the per-state
   `invoke.input` builder closure constructed inside `compileRunbookToMachine`.
@@ -653,12 +676,12 @@ a documented mistake:
 | `RunbookState.schemaVersion` | One run's structured state fields and its opaque `snapshot` blob, and nothing else | The row's `state_json` | Must equal `CURRENT_SCHEMA_VERSION` (currently `3`) |
 
 A wrong storage version invalidates the whole database (`RD-305`); a wrong
-`RunbookState.schemaVersion` invalidates **only that run** (`RD-309`). The two
-happen to read the same number because one change moved both; neither moves the
-other. Neither version is ever migrated, hydrated, shimmed, or dual-read — the
-recovery path is always explicit user action. A run row at any other
-`schemaVersion` fails the version gate as `invalid_schema_version` before its
-structure or opaque snapshot is parsed.
+`RunbookState.schemaVersion` invalidates **only that run** (`RD-309`). Each
+moves on its own; a change can move one, the other, or both. Neither version is
+ever migrated, hydrated, shimmed, or dual-read — the recovery path is always
+explicit user action. A run row at any other `schemaVersion` fails the version
+gate as `invalid_schema_version` before its structure or opaque snapshot is
+parsed.
 
 ### Writes: one conditional save, refused on a race
 

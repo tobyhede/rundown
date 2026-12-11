@@ -18,7 +18,7 @@ import { brandFlattenedTemplateVarsForTest } from '../../src/testing/effective-v
 /**
  * Issue 12 — Persisted context hygiene.
  *
- * The architectural rule (CLAUDE.md "Actor dependencies") is that persisted
+ * The architectural rule (docs/internal/architecture.md § Actor input wiring) is that persisted
  * context contains ONLY data. Compile-time references — function refs, the
  * process-runtime `cwd`, service instance references — flow through the
  * per-state `invoke.input` closure constructed inside `compileRunbookToMachine`

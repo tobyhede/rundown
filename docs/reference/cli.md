@@ -42,6 +42,7 @@ model and runtime semantics, see [docs/reference/runtime.md](runtime.md).
 - [Troubleshooting and Error Handling](#troubleshooting-and-error-handling)
   - [Common Errors and Resolutions](#common-errors-and-resolutions)
   - [State Recovery](#state-recovery)
+  - [Debug Logging](#debug-logging)
 - [Integration with Claude Code](#integration-with-claude-code)
 - [CLI Quick Reference](#cli-quick-reference)
 
@@ -868,9 +869,10 @@ rundown prune --token <owner_token>
 
 Output formatting is implemented in
 `packages/cli/src/services/output-emitter.ts` and
-`packages/cli/src/helpers/table-formatter.ts`. JSON is the default on every
-command; `--text` is the human-readable alternative. The full per-command shapes
-are in [docs/spec/cli-output.md](../spec/cli-output.md).
+`packages/cli/src/helpers/table-formatter.ts`. A new command emits through
+`OutputEmitter`, so its JSON and `--text` output come from one renderer. JSON is
+the default on every command; `--text` is the human-readable alternative. The
+full per-command shapes are in [docs/spec/cli-output.md](../spec/cli-output.md).
 
 ### Standard Output Structure
 
@@ -1058,6 +1060,15 @@ If state becomes corrupted:
 3. `rundown prune --inactive` - Remove invalid or abandoned runs
 4. `rundown prune --all` - Remove every finished and invalid run
 5. `rundown run <file>` - Restart fresh
+
+### Debug Logging
+
+Rundown writes a diagnostic log to `$TMPDIR/rundown/hooks-YYYY-MM-DD.log`.
+
+| Environment variable | Effect                                                |
+| -------------------- | ----------------------------------------------------- |
+| `RUNDOWN_LOG=0`      | Disable logging (enabled by default).                 |
+| `RUNDOWN_LOG_LEVEL`  | `debug`, `info`, `warn` or `error` (default: `info`). |
 
 ---
 

@@ -22,7 +22,7 @@ The pin is over the Zod schemas, which is less than `CURRENT_SCHEMA_VERSION`
 gates. Two triggers for a bump are invisible to it and have to be spotted by
 hand:
 
-- **The opaque `snapshot` blob.** `CLAUDE.md` § State Persistence puts the
+- **The opaque `snapshot` blob.** `AGENTS.md` § State Persistence puts the
   XState snapshot under the same version, but the schema declares it
   `z.unknown().optional()` on purpose, so it renders as `optional(unknown)`. A
   change to the machine's context shape or its state IDs is a persisted-shape

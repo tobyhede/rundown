@@ -221,6 +221,28 @@ incremental reuse of a baseline the kill had already corrupted. Reach for this
 whenever a scoped run that should take seconds is still going after a minute —
 the symptom is a stall, not an error, so nothing tells you.
 
+## Tests that read files outside their package
+
+Stryker copies only the package directory into `.stryker-tmp/sandbox-*`, which
+adds two path segments. A `../../../../` traversal off `import.meta.url` then
+lands on `packages/<pkg>/<path>` and the asset is gone. That is a hard
+`There were failed tests in the initial test run.` abort that kills the whole
+mutation campaign before one mutant is tested, and in CI it is invisible because
+the shard step is `continue-on-error`.
+
+Two fixes, in order of preference:
+
+1. **Remove the traversal.** Locate a dependency with
+   `createRequire(import.meta.url).resolve('<pkg>')`; its `node_modules` walk
+   works from either tree, so the test keeps contributing mutation coverage.
+2. **Name the file `*.repo-asset.test.ts`** when the asset is genuinely outside
+   any package (a repo-root doc, the `runbooks/` tree, a `scripts/**` build
+   script). Every package's `jest.config.shared.js` skips that pattern inside
+   the sandbox and runs it normally everywhere else.
+
+`scripts/__tests__/mutation-sandbox-assets.test.mjs` enforces both and runs in
+`pnpm run verify`.
+
 ## CI and the dashboard baseline
 
 The changed-code gates are the whole day-to-day signal.

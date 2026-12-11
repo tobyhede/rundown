@@ -15,8 +15,8 @@ export interface RunPipelineContextOverrides {
 /**
  * Build a structurally mocked pipeline context for `startRunbook` tests.
  *
- * Every injected core service is an object-shaped double (CLAUDE.md § Testing
- * Conventions). The manager's `create` resolves to a minimal run state and
+ * Every injected core service is an object-shaped double (docs/internal/
+ * testing.md). The manager's `create` resolves to a minimal run state and
  * `delete` succeeds so the launch's best-effort cleanup is observable.
  *
  * @param overrides - Fields to replace on the default doubles

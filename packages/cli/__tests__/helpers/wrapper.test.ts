@@ -221,8 +221,8 @@ describe('withErrorHandling', () => {
     expect(parsed.code).not.toBe(Errors.unknown('x').code);
   });
 
-  // CLAUDE.md § State Persistence requires the CLI to "detect invalid state (via
-  // schema version or structural guard) and prompt the user to finish or prune".
+  // AGENTS.md § State Persistence requires the CLI to detect invalid state
+  // (version gate or structural guard) and prompt the user to finish or prune.
   // An "Unknown error" envelope cannot carry that instruction, so before this arm
   // the documented recovery path was unreachable from the error surface.
   // Reproduced against the built CLI, back when the current version was 1, by

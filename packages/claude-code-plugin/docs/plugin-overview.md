@@ -11,7 +11,7 @@ current code, intended for engineers new to the plugin.
 > core primitives (`hashDelegationToken`, `readConsumedDelegationClosureForCwd`,
 > `assertDelegationTokenHash`, `findDelegationClaimToken`,
 > `isDelegationTokenHash`) and the `rundown` CLI. See the root
-> [`CLAUDE.md`](../../../CLAUDE.md) architectural principles.
+> [`AGENTS.md`](../../../AGENTS.md) architectural principles.
 
 ---
 

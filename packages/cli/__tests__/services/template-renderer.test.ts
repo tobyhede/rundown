@@ -2182,7 +2182,7 @@ describe('substituteText with HelperRegistry', () => {
   // referenced as the argument is not defined in the frame. Mirrors the
   // `{{ ./VarName }}` and bare `{{ identifier }}` paths: silently passing
   // `''` into the helper would corrupt downstream output and hide the
-  // missing-variable bug at the call site (see "No silent mapping" in CLAUDE.md).
+  // missing-variable bug at the call site (see "No silent mapping" in AGENTS.md).
   it('preserves placeholder when helper variable argument is undefined', () => {
     expect(substituteText('{{ upper missing }}', {})).toBe('{{ upper missing }}');
   });

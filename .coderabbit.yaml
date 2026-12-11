@@ -3,15 +3,15 @@ language: "en-US"
 # Hard limit: 250 characters AFTER YAML folds this block into one line. The
 # previous value was 502 and CodeRabbit silently fell back to default settings
 # for the whole file. Measure before editing — the folded length is what counts,
-# not the source lines. The semver clause is load-bearing (CLAUDE.md forbids
-# raising it as a finding); the rest of that policy lives in CLAUDE.md, which
+# not the source lines. The semver clause is load-bearing (AGENTS.md forbids
+# raising it as a finding); the rest of that policy lives in AGENTS.md, which
 # CodeRabbit auto-detects through `knowledge_base.code_guidelines` (enabled at
-# the foot of this file). Do NOT add CLAUDE.md to `reviews.path_instructions` —
+# the foot of this file). Do NOT add AGENTS.md to `reviews.path_instructions` —
 # that field maps instructions onto files being REVIEWED, so listing it there
 # would have CodeRabbit review the guidelines instead of applying them.
 tone_instructions: >-
   Focus on type safety, state-machine correctness, security policy,
-  persisted-state no-migration, CLI output stability, and CLAUDE.md design
+  persisted-state no-migration, CLI output stability, and AGENTS.md design
   principles. Be direct and specific. Unreleased project: never raise semver or
   hypothetical-consumer impact.
 
@@ -269,7 +269,7 @@ code_generation:
     path_instructions:
       - path: "packages/**/*.ts"
         instructions: |
-          Follow the TSDoc standards in CLAUDE.md. Exported functions need description, @param for every parameter, @returns for non-void returns, and @throws when exceptions are possible. Do not add docstrings to tests solely for coverage.
+          Follow the TSDoc rules eslint.config.js enforces (jsdoc/*). Exported functions need description, @param for every parameter, @returns for non-void returns, and @throws when exceptions are possible. Do not add docstrings to tests solely for coverage.
   unit_tests:
     path_instructions:
       - path: "packages/parser/**/*.ts"

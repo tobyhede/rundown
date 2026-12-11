@@ -562,7 +562,7 @@ function requireCommandCwd(evaluationOptions: EvaluateOutputOptions | undefined)
  *
  * The OUTPUTS half of this input is derived here rather than carried on the
  * event, and its two halves enter through different doors for the reasons in
- * CLAUDE.md § Actor dependencies. `nakedOutputs` is compile-time-bound — the
+ * docs/internal/architecture.md § Actor input wiring. `nakedOutputs` is compile-time-bound — the
  * unit's OUTPUTS declarations are fixed by the parsed runbook, so the leaf
  * builder resolves them once and closes over them. `outputScope` is
  * event-time-bound: its iteration tier comes from `context.forStack`, which

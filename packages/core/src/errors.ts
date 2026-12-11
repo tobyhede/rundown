@@ -66,9 +66,9 @@ export function isNodeErrorCode(error: unknown, code: string): boolean {
  * successors get the same guarantee for free (#519).
  *
  * `instanceof` is correct here and is not a lint violation: `RundownError` is a
- * same-realm custom error class, which CLAUDE.md's Testing Conventions exempt
- * explicitly. `Error.isError()` is for cross-realm NATIVE errors and would not
- * answer this question.
+ * same-realm custom error class, and the `no-restricted-syntax` ban covers only
+ * direct `Error.isError()` calls. `Error.isError()` is for cross-realm NATIVE
+ * errors and would not answer this question.
  *
  * Returns a type predicate rather than a bare `boolean` (the one place this
  * deliberately improves on its {@link isNodeErrorCode} template): at a
