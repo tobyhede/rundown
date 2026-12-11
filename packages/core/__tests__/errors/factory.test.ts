@@ -151,8 +151,8 @@ describe('Errors factory - exhaustive coverage', () => {
       expect(error.context.file).toBe('deploy.runbook.md');
     });
 
-    // CLAUDE.md § State Persistence requires the CLI to "prompt the user to
-    // finish or prune" on invalid state. The prompt has to live in `message`:
+    // AGENTS.md § State Persistence requires the CLI to prompt the user to
+    // prune and restart on invalid state. The prompt has to live in `message`:
     // the code's `description` reaches an operator only under `--text
     // --verbose`, and never appears in the JSON envelope agents read.
     describe('invalidPersistedRunState → RD-309', () => {

@@ -71,6 +71,8 @@ This index routes you to the right document based on what you're trying to do.
   and file-backed state is written today, pending ADR 0005.
 - **[docs/internal/mutation-testing.md](internal/mutation-testing.md)** — Local
   mutation testing and its foot-guns.
+- **[docs/internal/testing.md](internal/testing.md)** — Test conventions no
+  linter enforces: core-service doubles, JSON-first CLI assertions.
 
 ---
 
@@ -86,10 +88,9 @@ unbuilt plans misleads every reader.
 - **Prospective docs are an immutable, dated record.** Each spec or plan is
   written once, committed, and never overwritten — a new design for the same
   feature becomes a new dated file. `docs/superpowers/` is the home for these.
-- **Roadmaps are GitHub epics.** Use `Epic:` issues for cross-cluster roadmaps,
-  `Cluster:` issues for implementation clusters, and leaf issues for concrete
-  defects or features. `docs/superpowers/plans/` is for actionable cluster
-  handoff plans, not living roadmap trackers.
+- **Roadmaps are GitHub epics**, not living docs: `Epic:`, `Cluster:` and leaf
+  issues, as set out in
+  [docs/agents/issue-tracker.md](agents/issue-tracker.md#roadmaps-epics-clusters-leaves).
 
 **Litmus test:** _Does this describe code that exists today?_ →
 `docs/internal/`. _Does this describe code we have not built yet?_ →

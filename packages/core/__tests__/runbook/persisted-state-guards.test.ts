@@ -573,7 +573,7 @@ describe('applyRunbookStateUpdate — stamps, never migrates', () => {
     // Persisted state has no compatibility contract: the recovery path is
     // explicit user action (finish/stop/prune/restart), never a silent rewrite.
     // Stamping unconditionally would turn the fenced path into exactly the
-    // migration CLAUDE.md forbids, and would erase the only signal that says so.
+    // migration AGENTS.md forbids, and would erase the only signal that says so.
     const stale = { ...derivable, schemaVersion: CURRENT_SCHEMA_VERSION + 1 };
 
     expect(() => applyRunbookStateUpdate(stale, { stepName: 'x' }, '2026-04-19T00:00:01Z')).toThrow(

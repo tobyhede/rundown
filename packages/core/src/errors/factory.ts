@@ -107,8 +107,8 @@ export const Errors = {
   // `description`, for the same reason `walJournalModeUnavailable` spells its
   // candidate causes there: the description reaches an operator only through
   // `--text --verbose` and never appears in the default JSON envelope, which is
-  // the agent-facing surface. CLAUDE.md requires this condition to "prompt the
-  // user to finish or prune"; a prompt that only renders under a flag agents are
+  // the agent-facing surface. AGENTS.md requires this condition to prompt the
+  // user to prune and restart; a prompt that only renders under a flag agents are
   // told never to pass is not a prompt.
   //
   // `detail` is the store's own diagnosis ("invalid schemaVersion", "missing

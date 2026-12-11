@@ -178,7 +178,7 @@ describe('isRunId – additional boundary cases', () => {
 // `assertRunId` used to throw a bare `Error`, which left every consumer that
 // needs to classify the failure matching on message text — `rdpath`'s
 // best-effort active-state guard did exactly that, against the fragment
-// `'Invalid run id'`. That is the string-discriminant smell CLAUDE.md §
+// `'Invalid run id'`. That is the string-discriminant smell architecture.md §
 // Design Principles names: the discriminant belongs in a type.
 describe('InvalidRunIdError', () => {
   it('is what assertRunId throws, not a bare Error', () => {

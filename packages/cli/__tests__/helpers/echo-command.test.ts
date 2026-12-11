@@ -5,7 +5,7 @@ import { mockFn } from './typed-mocks.js';
 import type { RunbookState, RunbookStateManager } from '@rundown-org/core';
 
 // Mock @rundown-org/core: `rd echo` loads the run named by RD_RUN_ID through
-// the state manager (structural double, CLAUDE.md § Testing Conventions).
+// the state manager (structural double, docs/internal/testing.md).
 const mockLoad = mockFn<RunbookStateManager['load']>();
 const mockManagerCtor = mockFn<() => Pick<RunbookStateManager, 'load'>>();
 mockManagerCtor.mockImplementation(() => ({ load: mockLoad }));

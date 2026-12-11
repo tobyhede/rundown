@@ -28,7 +28,7 @@ export function isRunId(value: unknown): value is RunId {
  * on a best-effort path and must skip an unreadable run id rather than exit
  * non-zero on an invocation whose base directory was already supplied; before
  * this class existed it did that by matching the fragment `'Invalid run id'`,
- * which is precisely the string-discriminant smell CLAUDE.md § Design Principles
+ * which is precisely the string-discriminant smell architecture.md § Design Principles
  * forbids. Reword the message and the guard silently becomes dead code.
  *
  * Purely additive: it extends `Error`, so every existing `catch` that narrows

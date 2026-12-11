@@ -13,7 +13,7 @@
  * The schema version is stored in SQLite's built-in `PRAGMA user_version`. It is
  * atomic, cheap, and identical across both adapters. An on-disk database whose
  * version is neither `0` (fresh) nor {@link SCHEMA_VERSION} is rejected, never
- * migrated (see the no-migration rule in CLAUDE.md).
+ * migrated (see the no-migration rule in AGENTS.md).
  *
  * @module runbook/storage/schema
  */

@@ -171,9 +171,9 @@ export const ErrorCodes = {
       'A run-state conditional save found the run changed since it was read: another of the owner\'s commands committed to the same run first. Nothing was written and the persisted state is intact and consistent. It is never retried on your behalf: re-read the run ("rundown status --run <id>") and re-issue the command.',
     docSlug: 'concurrent-state-modification',
   },
-  // The ONE persisted-state refusal CLAUDE.md writes a required behaviour for:
-  // "The CLI should detect invalid state (via schema version or structural
-  // guard) and prompt the user to finish or prune — never silently adapt".
+  // The ONE persisted-state refusal AGENTS.md writes a required behaviour for:
+  // the CLI detects invalid state (version gate or structural guard) and
+  // prompts the user to prune and restart, never silently adapting it.
   // Before this code that instruction was unreachable from the error surface,
   // because `InvalidRunbookStateError` and `LegacySnapshotError` — the two
   // classes `RunbookStateManager.load` raises for exactly that detection —

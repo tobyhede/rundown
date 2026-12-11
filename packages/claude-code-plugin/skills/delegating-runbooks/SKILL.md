@@ -255,7 +255,7 @@ When the parent delegates `write-plan` at step 2 and `review-plan` at step 3 (wi
 - Missing required values fail before work starts.
 - Explicit inputs on `rundown delegate` or `rundown claim` override inherited values.
 
-See [Template Variables](../../../../CLAUDE.md#template-variables) and [Context Passing](../../../../docs/spec/language.md#10-context-passing) for detailed syntax and precedence.
+See [Templating](../../../../docs/spec/language.md#9-templating) and [Context Passing](../../../../docs/spec/language.md#10-context-passing) for detailed syntax and precedence.
 
 ## Patterns
 
@@ -285,4 +285,4 @@ rundown delegate --step 2.3 --claim-id <claim_id>
 - [Delegation patterns](../../../../runbooks/delegation/)
 - [Rundown specification](../../../../docs/spec/language.md)
 - [CLI reference](../../../../docs/reference/cli.md)
-- [Project overview and command list](../../../../CLAUDE.md)
+- [Project overview](../../../../AGENTS.md)

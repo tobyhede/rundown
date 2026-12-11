@@ -21,7 +21,7 @@ import type { FrameKey } from './targeting.js';
  * Non-status/result fields are preserved.
  *
  * Pure: no machine, service, or CLI awareness. Category B (computation over
- * context) per `CLAUDE.md`.
+ * context) per docs/internal/architecture.md § Side-effect categorisation.
  *
  * @param step - The active step whose substeps are being re-walked.
  * @param frameKey - The active frame key scoping the reset (FOR iteration aware).

@@ -3,7 +3,7 @@
 Issues, roadmaps and follow-up work for this repo live as GitHub issues. Use the
 `gh` CLI for all operations against them.
 
-**This does not relocate prospective documentation.** Per `CLAUDE.md`, dated
+**This does not relocate prospective documentation.** Per `AGENTS.md`, dated
 specs, implementation plans and design notes stay in `docs/superpowers/`, and
 the current design stays in `docs/internal/`. A skill that publishes a _spec_
 writes it there; only trackable issues and follow-up work become GitHub issues.
@@ -45,6 +45,26 @@ writes it there; only trackable issues and follow-up work become GitHub issues.
 
 Infer the repo from `git remote -v` — `gh` does this automatically when run
 inside a clone.
+
+## Roadmaps: epics, clusters, leaves
+
+Roadmaps are GitHub issues in three tiers, never dated files under
+`docs/superpowers/`:
+
+- **`Epic:`** issue — the overall roadmap.
+- **`Cluster:`** issue — one coherent implementation cluster within an epic.
+- **Leaf** issue — one concrete defect or feature.
+
+**Membership is the sub-issue tree**: link each tier to its parent with
+`gh issue edit <parent> --add-sub-issue <child>`. An epic or cluster body
+carries **order and state only** — a readable checklist of its children kept in
+sync with the tree, plus what is next and what is blocked — and never stands in
+for a missing sub-issue link. A defect leaf cites its witness, the failing test
+(see the Witness rule in `AGENTS.md`); the test is the citation, not the body's
+prose.
+
+A cluster-level agent handoff plan goes in `docs/superpowers/plans/` only when
+it holds actionable implementation steps.
 
 ## Pull requests as a triage surface
 

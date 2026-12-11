@@ -407,8 +407,8 @@ Process {{ item }}.
 ## Template Variables
 
 Use `{{ variableName }}` syntax. See
-[CLAUDE.md — Template Variables](../../../../CLAUDE.md#template-variables) for
-full reference.
+[Templating](../../../../../docs/spec/language.md#9-templating) in the language
+spec for the full reference.
 
 Key authoring notes:
 
@@ -512,8 +512,8 @@ that owns the _craft_ for each thing the runbook does; never duplicate it.
 
 ## Reference
 
-- [Rundown specification](../../../../docs/spec/language.md)
-- [Runbook patterns and examples](../../../../runbooks/README.md)
-- [Worked examples](../../examples/) — standalone demo runbooks
+- [Rundown specification](../../../../../docs/spec/language.md)
+- [Runbook patterns and examples](../../../../../runbooks/README.md)
+- [Worked examples](../../../examples/) — standalone demo runbooks
   (`create-worktree`, `pr-feedback`) to read as teaching material
-- [Template variables](../../../../CLAUDE.md#template-variables)
+- [Template variables](../../../../../docs/spec/language.md#9-templating)

@@ -110,7 +110,7 @@ const SECRET_KIND_PREFIX: Readonly<Record<RunSecretKind, string>> = {
  * Thrown when a string presented as an Owner Token or Claim Ticket is not one.
  *
  * A dedicated class so callers classify the failure by `instanceof` and
- * {@link InvalidRunSecretError.kind} rather than by message text (CLAUDE.md §
+ * {@link InvalidRunSecretError.kind} rather than by message text (architecture.md §
  * Design Principles forbids string-discriminant checks).
  *
  * Unlike `InvalidRunIdError`, the message never embeds the rejected value. The

@@ -115,8 +115,8 @@ function toRundownError(error: unknown): RundownError {
   // `RunbookStateManager.load`: `RunbookStore.readRun` reframes its own parse
   // failure the same way, so every in-transaction read reaches this arm too.
   //
-  // This arm is what makes CLAUDE.md § State Persistence's required behaviour —
-  // "detect invalid state ... and prompt the user to finish or prune" —
+  // This arm is what makes AGENTS.md § State Persistence's required behaviour —
+  // detect invalid state and prompt the user to prune and restart —
   // reachable at all. Reproduced against the built CLI before it existed, when
   // the current version was 1:
   // RD-999 "Unknown error - Invalid runbook state for "rd_..." : invalid

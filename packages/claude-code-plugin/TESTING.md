@@ -165,7 +165,7 @@ try {
 `rundown()` shells out to the `rd` CLI via `execFileSync`; inject a fake with
 `setExecSync` (see `__tests__/helpers/execfile-mock.ts`) rather than spawning a
 real process. When mocking `@rundown-org/core` outside `packages/core`, pass
-object-shaped service doubles (see the root `CLAUDE.md` testing conventions).
+object-shaped service doubles (see `docs/internal/testing.md`).
 
 ### Security testing
 

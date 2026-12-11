@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Guard: dated docs under docs/superpowers/ are write-once.
 //
-// CLAUDE.md makes `docs/superpowers/` prospective and write-once: a dated
+// AGENTS.md makes `docs/superpowers/` prospective and write-once: a dated
 // spec/plan/note (`YYYY-MM-DD-*.md`) is a historical record of what was
 // *planned* versus what was later *discovered*. Rewriting an already-committed
 // dated file destroys that record (see issue #612 and the #607 revert). This
@@ -213,7 +213,7 @@ function main() {
     'A dated doc records what was planned vs. what was discovered — that record must not be rewritten.',
   );
   console.error(
-    'Add a NEW dated file for a revised design instead of editing the existing one (see CLAUDE.md § Documentation).',
+    'Add a NEW dated file for a revised design instead of editing the existing one (see AGENTS.md § Documentation).',
   );
   return 1;
 }

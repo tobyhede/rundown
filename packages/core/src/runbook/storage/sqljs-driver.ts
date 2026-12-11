@@ -410,7 +410,7 @@ export class SqljsDriver implements SqlDriver {
       try {
         await dh?.close();
       } catch {
-        // Best-effort, non-masking release (see CLAUDE.md, RD-102).
+        // Best-effort, non-masking release (see docs/internal/concurrency.md, RD-102).
       }
     }
   }
