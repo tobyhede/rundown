@@ -152,7 +152,7 @@ describe('Errors factory - exhaustive coverage', () => {
     });
 
     // AGENTS.md § State Persistence requires the CLI to prompt the user to
-    // finish or prune on invalid state. The prompt has to live in `message`:
+    // prune and restart on invalid state. The prompt has to live in `message`:
     // the code's `description` reaches an operator only under `--text
     // --verbose`, and never appears in the JSON envelope agents read.
     describe('invalidPersistedRunState → RD-309', () => {

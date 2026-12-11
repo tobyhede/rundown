@@ -221,9 +221,8 @@ Finish.
   });
 
   // AGENTS.md § State Persistence: the CLI detects invalid state (version gate
-  // or structural guard) and prompts the user to finish or prune, never
-  // silently adapting it.
-  it('reports invalid persisted state as RD-309 with finish/stop/prune guidance', async () => {
+  // or structural guard) and prompts the user to prune and restart.
+  it('reports invalid persisted state as RD-309 with prune guidance', async () => {
     const { runId } = await startPrompted(workspace);
 
     await patchPersistedRunState(workspace.cwd, runId, {

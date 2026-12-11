@@ -173,7 +173,7 @@ export const ErrorCodes = {
   },
   // The ONE persisted-state refusal AGENTS.md writes a required behaviour for:
   // the CLI detects invalid state (version gate or structural guard) and
-  // prompts the user to finish or prune, never silently adapting it.
+  // prompts the user to prune and restart, never silently adapting it.
   // Before this code that instruction was unreachable from the error surface,
   // because `InvalidRunbookStateError` and `LegacySnapshotError` — the two
   // classes `RunbookStateManager.load` raises for exactly that detection —

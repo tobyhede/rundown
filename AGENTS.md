@@ -42,13 +42,11 @@ follow.
 
 ### State Persistence
 
-**Persisted run state: reject, never migrate.** When a state field, XState state
-ID, snapshot context, variable layout or `runs` column changes, update the
-current model and let older rows _fail closed_: the CLI detects invalid state
-(version gate or structural guard) and prompts the user to finish or prune.
-Recovery is always the user's explicit finish, stop, prune or restart; no code
-reads, adapts or rewrites an older row (no migration, fallback parser,
-legacy-field hydration or shim).
+**Persisted run state: reject, never migrate.** Update the current model and
+reject incompatible rows by version or shape without adapting them. For RD-309,
+the CLI tells the user to discard the invalid run with
+`rundown prune --inactive` and restart from source. Finish or stop applies only
+while the run is readable.
 
 Two hand-bumped gates guard it: `CURRENT_SCHEMA_VERSION`
 (`packages/core/src/runbook/persisted-state-guards.ts`, run state and snapshot)
@@ -73,8 +71,7 @@ readability.
 - **Format TS/JS/JSON/CSS with Biome**
   (`npx biome check --config-path=. --write <files>`). Prettier is
   Markdown-only: Biome cannot undo a Prettier pass over TypeScript.
-- **Touching `site/`**: also run `pnpm run verify:site`, and read
-  [site/AGENTS.md](site/AGENTS.md).
+- **Touching `site/`**: read [site/AGENTS.md](site/AGENTS.md) for verification.
 - **Writing tests**: read [testing.md](docs/internal/testing.md) (core-service
   doubles, JSON-first CLI assertions).
 - **Mutation testing**: start from `pnpm run test:mutate:changed` and read
@@ -88,19 +85,20 @@ readability.
   oh-my-zsh's `alias rd=rmdir` shadows the `rd` bin.
 - **JSON is the agent format.** Every command emits JSON by default; `--text` is
   for humans, so leave it out of agent-driven commands and guidance.
-- **Driving a run**: follow the `running-runbooks` skill. Commands, flags and
-  runbook discovery: [cli.md](docs/reference/cli.md). Output schemas:
-  [cli-output.md](docs/spec/cli-output.md). Policy:
+- **Driving a run**: follow
+  [running-runbooks](packages/claude-code-plugin/skills/running-runbooks/SKILL.md).
+  Commands, flags and runbook discovery: [cli.md](docs/reference/cli.md). Output
+  schemas: [cli-output.md](docs/spec/cli-output.md). Policy:
   [security.md](docs/reference/security.md). Templates and variables:
   [language.md §9–10](docs/spec/language.md#9-templating). `FOR` data sources:
   [runtime.md §6](docs/reference/runtime.md#6-data-sources).
 
 ## Domain language
 
-**Result → handler → action.** A step yields a _result_ (`pass`/`fail`); its
-_handler_ (`PASS CONTINUE`, `FAIL RETRY 2 STOP`) maps the result to an _action_
-(`CONTINUE`, `NEXT`, `BREAK`, `DEFER`, `RETRY`, `STOP`, `COMPLETE`, `GOTO`).
-Name each layer by its own term.
+**Result → handler → action.** A step yields a _result_ (`pass`/`fail`), and its
+_handler_ selects the _action_. In `FAIL RETRY 2 STOP`, the retry count is 2 and
+the fallback action is `STOP`. Core can emit `RETRY` at runtime, but authored
+`RETRY` requires a count and a fallback.
 
 ## Agent skills
 
