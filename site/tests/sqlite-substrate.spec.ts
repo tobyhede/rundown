@@ -24,11 +24,14 @@ const PROBE_SOURCE = fileURLToPath(
 /**
  * Checked-in WebContainer substrate probe.
  *
- * The design spec's empirical findings — native `node:sqlite` is stubbed in
- * WebContainer, WASM sql.js runs and persists across sequential processes, and
- * the positive `jsh` shell marker holds — are load-bearing: they justify
- * "SQLite everywhere". This test is the cheap guard so a WebContainer runtime
- * change re-validates the substrate choice instead of silently invalidating it.
+ * The empirical findings — WASM sql.js runs and persists across sequential
+ * processes in WebContainer, and the positive `jsh` shell marker holds — are
+ * load-bearing: they justify "SQLite everywhere". Whether native `node:sqlite`
+ * works there is reported in the probe detail but is not asserted: selection
+ * never depends on it, and the WebContainer runtime (served by StackBlitz, not
+ * pinned here) stopped stubbing it. This test is the cheap guard so a
+ * WebContainer runtime change re-validates the substrate choice instead of
+ * silently invalidating it.
  *
  * Requires the site DEV server specifically, not a preview of the production
  * build. The probe page lives outside `src/pages/` and is injected as a route
@@ -47,7 +50,7 @@ const PROBE_SOURCE = fileURLToPath(
  * `runbook-runner.spec.ts`, which does load `public/rundown-snapshot.bin`.
  */
 test.describe('SQLite WebContainer substrate', () => {
-  test('sql.js persists across sequential processes; native is stubbed; marker holds', async ({
+  test('sql.js persists across sequential processes; marker holds', async ({
     page,
   }) => {
     const response = await page.goto('/dev/sqlite-substrate-probe');
